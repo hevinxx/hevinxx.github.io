@@ -14,13 +14,15 @@ sitemap: false
 <script>
   // 공유 링크로 들어오면 기기 스토어로 바로 보낸다 (Snow Tail Specs/presentation/share.md #링크).
   // 그 밖의 환경은 새 주소(기지개스튜디오)로 보낸다. 휴대폰 공유 링크에는 홉이 늘지 않는다.
+  // 쿼리에 stay가 있으면 휴대폰도 새 주소로 보낸다.
   (function () {
     var ANDROID_URL = "https://play.google.com/store/apps/details?id=io.hevinxx.snowtail";
     var IOS_URL = "https://apps.apple.com/app/id6836663697";
     var ua = navigator.userAgent || "";
     var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    if (/Android/i.test(ua)) location.replace(ANDROID_URL);
-    else if (ios) location.replace(IOS_URL);
+    var stay = new URLSearchParams(location.search).has("stay");
+    if (!stay && /Android/i.test(ua)) location.replace(ANDROID_URL);
+    else if (!stay && ios) location.replace(IOS_URL);
     else location.replace("https://kijige-studio.github.io/snow-tail/" + location.search + location.hash);
   })();
 </script>
